@@ -287,6 +287,8 @@ const resolveSelfHostAccess = (
         extraDomain: customDomain || undefined,
         emails: allowedEmails,
         managedOAuth: true,
+        // Cloudflare's maximum. The 24h default signs a self-hoster out daily.
+        sessionDuration: "730h",
       });
       policyAud = application.aud;
     }
